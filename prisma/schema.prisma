@@ -1,0 +1,37 @@
+// Prisma schema for the Mini AI Project Manager Assistant.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Task {
+  id          String   @id @default(cuid())
+
+  description String
+  owner       String?
+  dueDate     DateTime?
+
+  // Store as strings because SQLite does not support Prisma enums.
+  priority    String   @default("MEDIUM")
+  status      String   @default("TODO")
+
+  // Original phrase the LLM saw for the due date.
+  dueDatePhrase String?
+
+  // Used to group imported notes and detect duplicate imports.
+  sourceBatchId String?
+  sourceHash    String?
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([owner])
+  @@index([status])
+  @@index([priority])
+  @@index([sourceHash])
+}

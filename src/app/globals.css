@@ -1,0 +1,23 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #f7f7f5;
+  --surface: #ffffff;
+  --border: #e5e5e0;
+  --text: #1c1c1a;
+  --text-muted: #6b6b64;
+  --accent: #3f5c4e;
+}
+
+body {
+  background: var(--background);
+  color: var(--text);
+}
+
+/* Visible keyboard focus ring, kept even where Tailwind's reset would hide it */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
